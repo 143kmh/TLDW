@@ -136,11 +136,11 @@ function leave() {
       v-for="(b, i) in pauseBands ?? []"
       :key="'pause' + i"
       v-tooltip="b.label"
-      class="absolute inset-y-1 bg-amber-500/20"
+      class="absolute inset-y-1 bg-surge-500/20"
       :style="{ left: frac(b.startT) * 100 + '%', width: (frac(b.endT) - frac(b.startT)) * 100 + '%' }"
     >
-      <div class="absolute inset-y-0 left-0 w-px bg-amber-400/60" />
-      <div class="absolute inset-y-0 right-0 w-px bg-amber-400/60" />
+      <div class="absolute inset-y-0 left-0 w-px bg-surge-400/60" />
+      <div class="absolute inset-y-0 right-0 w-px bg-surge-400/60" />
     </div>
 
     <!-- Round-end mark: where the round was decided (tooltip on hover). -->

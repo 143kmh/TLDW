@@ -29,7 +29,12 @@ import { useI18n } from '@/app/i18n'
 // Library: the local history of analyzed demos, with the total footprint and a
 // per-map filter. Everything stays in the browser (see useRecentDemos); the raw
 // `.dem` is never kept, only the light parsed `.cs2dv`.
-const { t } = useI18n()
+const { t, locale } = useI18n()
+function roundCount(n: number) {
+  if (locale.value !== 'ru') return n + ' ' + t('analyzer.menu.rounds')
+  const category = new Intl.PluralRules('ru').select(n)
+  return n + ' ' + (category === 'one' ? 'раунд' : category === 'few' ? 'раунда' : 'раундов')
+}
 const router = useRouter()
 const recent = useRecentDemos()
 const loadingId = ref<string | null>(null)
@@ -273,7 +278,7 @@ function removeMaybeResetFilter(id: string) {
                             {{ prettyMap(demo.map) }}
                           </span>
                           <span class="shrink-0 font-mono text-xs">
-                            <span class="text-pulse-300">{{ demo.scoreCt }}</span>
+                            <span class="text-sky-400">{{ demo.scoreCt }}</span>
                             <span class="text-white/50"> : </span>
                             <span class="text-warn">{{ demo.scoreT }}</span>
                           </span>
@@ -327,7 +332,7 @@ function removeMaybeResetFilter(id: string) {
                       </template>
                     </div>
                     <p class="flex items-center gap-1.5 truncate text-xs text-ink-500">
-                      <span class="shrink-0">{{ demo.rounds }} {{ t('analyzer.menu.rounds') }}</span>
+                      <span class="shrink-0">{{ roundCount(demo.rounds) }}</span>
                       <span class="text-ink-700">·</span>
                       <span class="shrink-0">{{ fmtSize(demo.fileSize) }}</span>
                       <span class="text-ink-700">·</span>
@@ -384,7 +389,7 @@ function removeMaybeResetFilter(id: string) {
                     <span class="text-ink-700">·</span>
                     <span>{{ demo.scoreCt }} : {{ demo.scoreT }}</span>
                     <span class="text-ink-700">·</span>
-                    <span>{{ demo.rounds }} {{ t('analyzer.menu.rounds') }}</span>
+                    <span>{{ roundCount(demo.rounds) }}</span>
                     <span class="text-ink-700">·</span>
                     <span>{{ fmtSize(demo.fileSize) }}</span>
                   </p>

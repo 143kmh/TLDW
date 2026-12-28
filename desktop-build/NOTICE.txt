@@ -1,0 +1,8 @@
+TLDW 0.1.0 — independent desktop adaptation of CS2d.app by Zeno Junior and contributors.
+https://github.com/zenojunior/cs2d
+Base commit 6a5bd9697107898215de8184cc51e0e765574bfd
+This build does not grant redistribution rights to the underlying project.
+Upstream software, map data and other assets remain subject to their respective rights.
+Counter-Strike 2 and game materials belong to Valve. Project credits are listed in the app.
+Electron 45.8.2 and Chromium notices are included alongside this file.
+Inter, Sora and JetBrains Mono font licenses are bundled in www/fonts inside app.asar.

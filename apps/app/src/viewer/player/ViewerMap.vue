@@ -1510,7 +1510,7 @@ function drawWatermark() {
   ctx.shadowColor = 'rgba(0,0,0,0.65)'
   ctx.shadowBlur = 4
   ctx.fillStyle = 'rgba(255,255,255,0.88)'
-  ctx.fillText('CS2d.app', cw - pad, ch - pad)
+  ctx.fillText('TLDW · CS2d.app', cw - pad, ch - pad)
   ctx.restore()
 }
 

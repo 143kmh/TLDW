@@ -36,9 +36,7 @@ const localeLoaders = import.meta.glob<{ default: MessageSchema }>('../locales/*
 function detect(): LocaleCode {
   const saved = localStorage.getItem(STORAGE_KEY) as LocaleCode | null
   if (saved && LOCALES.some((l) => l.code === saved)) return saved
-  const nav = navigator.language?.toLowerCase() ?? 'en'
-  const match = LOCALES.find((l) => nav.startsWith(l.code))
-  return match?.code ?? 'en'
+  return 'ru'
 }
 
 export const i18n = createI18n({

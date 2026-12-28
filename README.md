@@ -1,118 +1,29 @@
-# CS2d.app
+# TLDW
 
-The fastest free browser-based 2D replay analyzer for **Counter-Strike 2**
-demos. Drop a `.dem` file and rewatch the match round by round: no install,
-no upload, not a single byte leaving your machine.
+**teamo loh demo viewer** — настольный просмотрщик демок Counter-Strike 2 для Windows и Linux x64. Независимая сборка на основе [CS2d.app](https://github.com/zenojunior/cs2d) от Zeno Junior и участников проекта.
 
-![2D replay of a CS2 demo on de_dust2](apps/app/public/showcase.webp)
+[Скачать TLDW](https://github.com/143kmh/TLDW/releases/latest) · [Исходный проект](UPSTREAM.md) · [Сборка из исходников](desktop-build/BUILD.md)
 
-## Why
+![TLDW, просмотр раунда Mirage](desktop-build/replay.png)
 
-Existing tools have too much friction: install a database, spin up Docker, wire up
-config, all before you can watch a single round, and the visual side still feels
-like an afterthought.
+## Запуск
 
-I just needed a simple way to analyze the comms of PUG matches with my friends, so
-I built the tool I always wished existed: instant to open, good-looking, and fully
-client-side. It is open source so it can grow with the CS2 community, a game I have
-played since I was a kid, and a first step toward building in esports.
+- **Windows x64.** Запустите файл Setup-x64.exe. Для запуска без установки распакуйте Windows-x64.zip целиком и откройте TLDW.exe. Установщик и приложение без цифровой подписи.
+- **Linux x64.** Распакуйте Linux-x64.tar.gz и запустите файл TLDW в одноимённой папке. Из терминала в папке приложения выполните `./TLDW`. Нужны графический сеанс и системные библиотеки Chromium.
 
-## Features
+Перетащите демку CS2 или выберите её с диска. Парсер, интерфейс, карты и шрифты входят в сборку. Для просмотра своих записей интернет не нужен с первого запуска. Каталог «Турниры» запрашивает данные у replays.cs2d.app.
 
-- **2D replay** with round-by-round playback of player movement, duels and timing,
-  a live scoreboard, killfeed and in-game chat, and auto-advance between rounds.
-- **Heatmaps** for deaths, presence and utility, filterable by side, player and
-  round, with multi-floor support for maps like Nuke and Vertigo.
-- **Grenade trajectories** for smokes, molotovs, HEs, flashes and decoys, with the
-  option to jump straight into the replay from a throw, plus in-replay visual
-  effects for grenades and the bomb explosion.
-- **Utility analysis**: flash effectiveness (who blinded whom and for how long)
-  and HE / molotov damage dealt, broken down per player.
-- **Economy** breakdown per round: buy types, equipment value and money flow.
-- **Drawing tools**: a telestrator to draw on the map and break down positions
-  and executes.
-- **Replay comments**: annotate specific moments and revisit them later.
-- **Export / import**: save an analyzed match as a compact `.cs2dv` file and
-  reopen it instantly, without re-parsing the original demo.
-- **Player comms**: in-game voice replayed alongside the action.
-- **Major showcase**: rewatch Counter-Strike Major playoff matches in 2D, map by
-  map, with the replays bundled in the project.
-- **100% client-side**: the demo is read and parsed in a Web Worker; nothing is
-  ever sent to a server.
-- **Local history** of recently analyzed demos, kept in your browser (reopening
-  one does not re-upload it).
-- **Multi-language UI**: 9 languages so far: English, Portuguese, Spanish, French,
-  German, Russian, Polish, Turkish and Ukrainian.
+## Просмотр матча
 
-Supported uploads: `.dem`, `.gz`, `.zip` and `.zst` (CS2 / Source 2).
+- Файлы .dem и архивы .gz, .zip, .bz2 и .zst. Импорт и экспорт обработанных матчей .cs2dv.
+- Выбор раунда, перемотка, изменение скорости, режимы 2D и 3D на поддерживаемых картах, гранаты и рисование на карте.
+- Разбор дуэлей, тепловые карты, размены и экономика.
+- Локальная библиотека. Пробел переключает паузу, F11 переключает полноэкранный режим.
 
-## Tech stack
+![Открытие демки](desktop-build/home.png)
 
-- [Vue 3](https://vuejs.org), [Vue Router](https://router.vuejs.org) and
-  [Vite](https://vite.dev)
-- [Tailwind CSS](https://tailwindcss.com), [Reka UI](https://reka-ui.com) and
-  [VueUse](https://vueuse.org)
-- A custom [Rust](https://www.rust-lang.org) + **WebAssembly** demo parser built
-  on top of [`source2-demo`](https://crates.io/crates/source2-demo)
-- [`@bokuweb/zstd-wasm`](https://github.com/bokuweb/zstd-wasm) and
-  [`fflate`](https://github.com/101arrowz/fflate) for decompressing uploads
-- [pnpm](https://pnpm.io) workspaces with [Turborepo](https://turbo.build)
+Поддержка зависит от версии CS2, данных конкретной записи и карты. Библиотека сохраняется в профиле приложения. Сохраните резервные копии важных демок.
 
-## Getting started
+## Происхождение
 
-Requirements: **Node.js 24+** and **pnpm**.
-
-```bash
-pnpm install
-pnpm dev
-```
-
-The app runs at the URL printed by Vite (default `http://localhost:5174`).
-
-### Other scripts
-
-```bash
-pnpm build        # production build
-pnpm preview      # preview the production build
-pnpm type-check   # run vue-tsc across the workspace
-```
-
-## Project structure
-
-```
-apps/app            The web app (Vue 3 + Vite)
-packages/parser     Rust crate compiled to WebAssembly (the .dem parser)
-```
-
-The WASM parser is an **out-of-band** Rust crate: it is compiled by hand via
-`packages/parser/build.sh`, and the resulting `.wasm` is committed under
-`apps/app/src/viewer/parser/`. Running or building the app does **not** require
-the Rust toolchain; only contributors working on the parser itself do.
-
-## Credits
-
-This project stands on the shoulders of great open-source work:
-
-- [`source2-demo`](https://crates.io/crates/source2-demo): streaming,
-  event-driven Source 2 demo parser (Rust) that powers the `.dem` parser.
-- [cs2-map-icons](https://github.com/MurkyYT/cs2-map-icons) by MurkyYT: radar
-  overview images for the CS2 maps.
-- [`@bokuweb/zstd-wasm`](https://github.com/bokuweb/zstd-wasm): WebAssembly
-  Zstandard decoder for `.zst` demos.
-- [`fflate`](https://github.com/101arrowz/fflate): fast, tiny gzip/zip inflate
-  used to read compressed demos.
-
-## Related projects
-
-Other great open-source tools for Counter-Strike demos, worth checking out:
-
-- [CS Demo Manager](https://github.com/akiver/cs-demo-manager) by akiver: a
-  full-featured desktop app to manage and analyze Counter-Strike demos.
-- [csgo-2d-demo-viewer](https://github.com/sparkoo/csgo-2d-demo-viewer) by
-  sparkoo: a browser-based 2D Counter-Strike demo viewer.
-
-## Contributing
-
-This is an open-source side project and contributions are very welcome.
-Suggestions, ideas and bug reports are all appreciated: feel free to open an
-issue or a pull request.
+Основа — [zenojunior/cs2d, ревизия 6a5bd96](https://github.com/zenojunior/cs2d/tree/6a5bd9697107898215de8184cc51e0e765574bfd). Для TLDW добавлены оболочка Electron, локальный протокол, оформление, поставка шрифтов, упаковка и установщик. В исходном репозитории на этой ревизии отсутствует явная лицензия на проект в целом. Сведения об авторах и компонентах приведены в [NOTICE](desktop-build/NOTICE.txt) и [документации исходного проекта](UPSTREAM.md). Материалы CS2 принадлежат Valve.

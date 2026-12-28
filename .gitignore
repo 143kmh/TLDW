@@ -37,3 +37,9 @@ dist
 # Cloudflare tooling state and local secrets.
 .wrangler/
 .dev.vars
+
+/desktop/www/
+/desktop-build/win-x64/
+
+/desktop-build/remove-files.nsh
+/desktop-build/TLDW-*.exe

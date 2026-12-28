@@ -1,0 +1,8 @@
+{
+  "name":"tldw",
+  "productName":"TLDW",
+  "description":"teamo loh demo viewer",
+  "private":true,
+  "version":"0.1.0",
+  "main":"main.cjs"
+}

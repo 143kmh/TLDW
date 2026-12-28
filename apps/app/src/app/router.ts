@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { APP_HOME, UPLOAD_PATH } from '@/app/paths'
-import { hasUsedApp, isStandalone, markAppUsed } from '@/app/firstVisit'
+import { markAppUsed } from '@/app/firstVisit'
 
 // `/` is the landing, shown to first-time visitors only (an installed PWA or a
 // returning user goes straight to `/app`). The analyzer runs under `/app`:
@@ -11,19 +11,7 @@ import { hasUsedApp, isStandalone, markAppUsed } from '@/app/firstVisit'
 const Analyzer = () => import('@/viewer/DemoAnalyzerView.vue')
 
 const routes: RouteRecordRaw[] = [
-  {
-    path: '/',
-    name: 'landing',
-    component: () => import('@/pages/LandingPage.vue'),
-    beforeEnter: (to) => {
-      // `/?landing` is the explicit way back (the sidebar logo), for anyone.
-      if ('landing' in to.query) return true
-      // Old links put the analyzer's params on `/` (`/?replay=…`, `/?tab=…`).
-      if (Object.keys(to.query).length) return { path: UPLOAD_PATH, query: to.query, hash: to.hash }
-      if (isStandalone() || hasUsedApp()) return APP_HOME
-      return true
-    },
-  },
+  { path: '/', redirect: UPLOAD_PATH },
   { path: APP_HOME, redirect: UPLOAD_PATH },
   { path: UPLOAD_PATH, name: 'demoviewer', component: Analyzer },
   {

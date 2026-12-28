@@ -7,7 +7,7 @@ import UiIcon from '@/ui/UiIcon.vue'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/ui/tooltip'
 import { useSidebar } from '@/shell/useSidebar'
 import { useI18n } from '@/app/i18n'
-import { LANDING_PATH, UPLOAD_PATH } from '@/app/paths'
+import { UPLOAD_PATH } from '@/app/paths'
 
 // Compact, collapsible primary nav (VS Code activity-bar style). The collapse
 // state is shared (useSidebar) so the top-bar button drives it; when collapsed
@@ -45,7 +45,7 @@ function itemClass(name: string) {
   return [
     iconOnly.value ? 'justify-center px-0' : 'px-3',
     isActive(name)
-      ? 'bg-ink-800 text-ink-50'
+      ? 'bg-surge-600/20 text-surge-300 ring-1 ring-inset ring-surge-500/25'
       : 'text-ink-300 hover:bg-ink-800 hover:text-ink-100',
   ]
 }
@@ -58,13 +58,13 @@ function itemClass(name: string) {
   >
     <!-- Brand: icon always visible, title hidden when collapsed -->
     <RouterLink
-      :to="LANDING_PATH"
+      :to="UPLOAD_PATH"
       :aria-label="t('shell.home')"
       class="flex h-10 items-center gap-2 rounded-md px-1 text-ink-200 transition-colors hover:bg-ink-800"
       :class="iconOnly ? 'justify-center' : ''"
     >
       <Cs2Mark size="sm" />
-      <span v-if="!iconOnly" class="truncate text-sm font-medium">CS2d.app</span>
+      <span v-if="!iconOnly" class="truncate text-lg font-extrabold tracking-widest">TLDW</span>
     </RouterLink>
 
     <TooltipProvider>
@@ -79,7 +79,7 @@ function itemClass(name: string) {
               :class="itemClass(item.name)"
             >
               <UiIcon :name="item.icon" class="h-4 w-4 shrink-0" />
-              <span v-if="!iconOnly" class="truncate">{{ t(item.label) }}</span>
+              <span v-if="!iconOnly" class="truncate">{{ t(item.label) }}<span v-if="item.name === 'tournaments'" class="ml-2 text-[10px] font-mono text-ink-400">ONLINE</span></span>
             </RouterLink>
           </TooltipTrigger>
           <TooltipContent v-if="iconOnly">{{ t(item.label) }}</TooltipContent>
@@ -103,7 +103,7 @@ function itemClass(name: string) {
                   :class="
                     route.name === item.name
                       ? 'text-ink-300'
-                      : 'text-ink-500 hover:text-ink-300'
+                      : 'text-ink-400 hover:text-ink-300'
                   "
                 >
                   <UiIcon v-if="iconOnly" :name="item.icon" class="h-3.5 w-3.5" />

@@ -3,7 +3,7 @@
 /* ============================================================================
    Design Tokens
    Visual identity: dark-first, tactical and electric.
-   Base "ink" (slate-blue) + brand accent "surge" (amber).
+   Base "ink" (slate-blue) + brand accent "surge" (violet).
    ============================================================================ */
 
 @theme {
@@ -13,31 +13,31 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* ---- Ink: base / surfaces (dark slate-blue) ---- */
-  --color-ink-950: #07080c;
-  --color-ink-900: #0a0c12; /* page background */
-  --color-ink-850: #0e111a;
-  --color-ink-800: #131722; /* surface / card */
-  --color-ink-750: #181d29;
-  --color-ink-700: #1f2533; /* elevated surface / strong border */
-  --color-ink-600: #2a3243; /* border */
+  --color-ink-950: #0b0911;
+  --color-ink-900: #100d19; /* page background */
+  --color-ink-850: #15111f;
+  --color-ink-800: #1b1629; /* surface / card */
+  --color-ink-750: #211a32;
+  --color-ink-700: #2a223f; /* elevated surface / strong border */
+  --color-ink-600: #3b3153; /* border */
   --color-ink-500: #3b4357; /* subtle border on hover */
-  --color-ink-400: #586277; /* disabled icons */
+  --color-ink-400: #827897; /* disabled icons */
   --color-ink-300: #8a93a6; /* secondary / muted text */
   --color-ink-200: #b7becc;
   --color-ink-100: #dee2ea; /* default text */
   --color-ink-50: #f4f6fa; /* emphatic text / white */
 
-  /* ---- Surge: brand accent (amber) ---- */
-  --color-surge-300: #fed27d;
-  --color-surge-400: #fec04a;
-  --color-surge-500: #fdac1a; /* primary */
-  --color-surge-600: #e09105;
-  --color-surge-700: #b67208;
+  /* ---- Surge: brand accent (violet) ---- */
+  --color-surge-300: #dac3ff;
+  --color-surge-400: #c098ff;
+  --color-surge-500: #ae77ff; /* primary */
+  --color-surge-600: #8746ef;
+  --color-surge-700: #6831cf;
 
   /* ---- Pulse: secondary accent (electric cyan) ---- */
-  --color-pulse-300: #7ee8ff;
-  --color-pulse-400: #38d9ff;
-  --color-pulse-500: #12bdf0;
+  --color-pulse-300: #d4bdff;
+  --color-pulse-400: #b893ff;
+  --color-pulse-500: #9758ff;
   --color-pulse-600: #0a96c2;
 
   /* ---- Semantic ---- */

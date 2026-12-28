@@ -15,7 +15,7 @@ import { useI18n } from '@/app/i18n'
 // The whole frame hides in fullscreen so the player can fill the screen.
 const { t } = useI18n()
 
-const GITHUB_URL = 'https://github.com/zenojunior/cs2d'
+
 
 // The Chrome extension isn't publicly installable yet, so its entry point shows
 // only in development; the production build hides it.
@@ -109,17 +109,7 @@ provide(appFullscreenKey, { isFullscreen, toggle })
         <!-- End: extension dialog + GitHub link + language menu -->
         <div class="order-3 ml-auto flex items-center gap-2 sm:order-none">
           <ExtensionDialog v-if="showExtension" />
-          <a
-            :href="GITHUB_URL"
-            target="_blank"
-            rel="noopener noreferrer"
-            :aria-label="t('shell.github')"
-            class="flex cursor-pointer items-center gap-1.5 rounded-md border border-ink-700 bg-ink-900/60 px-2 py-1 text-xs font-medium text-ink-200 transition-colors hover:bg-ink-800"
-          >
-            <UiIcon name="github" class="h-3.5 w-3.5 text-ink-400" />
-            <span class="hidden sm:inline">GitHub</span>
-          </a>
-
+          <span class="text-xs font-mono text-surge-300" v-if="!inDemo">TLDW 0.1.0</span>
           <LocaleMenu />
         </div>
 

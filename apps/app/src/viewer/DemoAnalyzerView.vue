@@ -573,12 +573,12 @@ function onImportInput(e: Event) {
                 : t('analyzer.extConnecting')
           }}
         </p>
-        <p v-if="extDownload.phase === 'error'" class="mt-1 max-w-sm font-mono text-xs text-ink-500">
+        <p v-if="extDownload.phase === 'error'" class="mt-1 max-w-sm font-mono text-xs text-ink-400">
           {{ extDownload.message }}
         </p>
         <p
           v-else-if="extDownload.phase === 'downloading' && !extDownload.total"
-          class="mt-1 font-mono text-xs text-ink-500"
+          class="mt-1 font-mono text-xs text-ink-400"
         >
           {{ fmtSize(extDownload.loaded) }}
         </p>
@@ -592,10 +592,10 @@ function onImportInput(e: Event) {
             :style="{ width: `${extPct}%` }"
           />
         </div>
-        <p class="mt-1.5 text-right font-mono text-xs text-ink-500">{{ extPct }}%</p>
+        <p class="mt-1.5 text-right font-mono text-xs text-ink-400">{{ extPct }}%</p>
       </div>
 
-      <p class="max-w-sm text-xs text-ink-500">{{ t('analyzer.localNote') }}</p>
+      <p class="max-w-sm text-xs text-ink-400">{{ t('analyzer.localNote') }}</p>
     </div>
 
     <!-- Processing state (new parse, importing a .cs2dv, or opening a demo via
@@ -622,7 +622,7 @@ function onImportInput(e: Event) {
             <template v-if="parser.rawSize.value"> → {{ fmtSize(parser.rawSize.value) }}</template>
           </span>
         </p>
-        <p v-if="!routeLoading && !importing && parseTickDetail" class="mt-1 font-mono text-xs text-ink-500">
+        <p v-if="!routeLoading && !importing && parseTickDetail" class="mt-1 font-mono text-xs text-ink-400">
           {{ parseTickDetail }}
         </p>
       </div>
@@ -636,10 +636,10 @@ function onImportInput(e: Event) {
             :style="{ width: `${progressPct}%` }"
           />
         </div>
-        <p class="mt-1.5 text-right font-mono text-xs text-ink-500">{{ progressPct }}%</p>
+        <p class="mt-1.5 text-right font-mono text-xs text-ink-400">{{ progressPct }}%</p>
       </div>
 
-      <p class="max-w-sm text-xs text-ink-500">
+      <p class="max-w-sm text-xs text-ink-400">
         {{ t('analyzer.localNote') }}
       </p>
     </div>
@@ -648,7 +648,7 @@ function onImportInput(e: Event) {
     <div v-else class="relative h-full overflow-hidden">
       <!-- Looping preview as ambient background, filling the right half of the screen.
            No box or controls: just illustrates what the tool is about. -->
-      <div v-if="showPreview" class="pointer-events-none absolute inset-y-0 right-0 left-1/2">
+      <div v-if="showPreview" class="pointer-events-none absolute inset-y-0 right-0 left-1/2 hidden lg:block">
         <DemoPreviewLoop
           :key="currentPreview"
           :src="currentPreview"
@@ -657,27 +657,30 @@ function onImportInput(e: Event) {
           @ended="nextPreview"
         />
         <!-- Blends the left edge into the content and darkens top/bottom. -->
-        <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/25 to-transparent" />
+        <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/5 to-transparent" />
         <div class="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-ink-950/70" />
       </div>
 
       <div class="relative h-full overflow-y-auto [scrollbar-gutter:stable]">
       <div class="flex min-h-full w-full flex-col justify-center px-6 py-10">
         <!-- Hero content, centered in the window (the preview sits behind it). -->
-        <div class="mx-auto max-w-xl">
+        <div class="w-full max-w-[500px] self-center lg:ml-[5%] lg:w-[46%] lg:self-start xl:ml-[7%]">
           <div class="mb-6">
-            <h1 class="font-display text-3xl text-ink-50">{{ t('analyzer.title') }}</h1>
+            <div class="mb-4 flex items-center gap-3"><img src="/icon.svg" class="h-10 w-10" alt=""/>
+            <div><div class="font-display text-xl tracking-widest font-extrabold text-ink-50">TLDW</div>
+            <div class="font-mono text-xs text-surge-400">teamo loh demo viewer</div></div></div>
+            <h1 class="font-display text-3xl font-semibold text-ink-50">{{ t('analyzer.title') }}</h1>
             <p class="mt-2 max-w-md text-sm text-ink-300">
               {{ t('analyzer.subtitleA') }}<span class="font-mono text-ink-100">.dem</span>{{ t('analyzer.subtitleB') }}
             </p>
           </div>
 
           <div
-            class="flex cursor-pointer flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed px-6 py-14 text-center transition-colors"
+            class="flex cursor-pointer flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed px-6 py-11 text-center transition-colors"
             :class="
               dragging
                 ? 'border-surge-500 bg-surge-500/5'
-                : 'border-ink-700 bg-ink-900/60 hover:border-ink-500 hover:bg-ink-900/80'
+                : 'border-surge-500/40 bg-surge-600/5 hover:border-surge-400 hover:bg-ink-900/80'
             "
             role="button"
             tabindex="0"
@@ -688,14 +691,14 @@ function onImportInput(e: Event) {
             @dragleave.prevent="dragging = false"
             @drop.prevent="onDrop"
           >
-            <div class="flex h-14 w-14 items-center justify-center rounded-full bg-ink-800 text-surge-400">
+            <div class="flex h-14 w-14 items-center justify-center rounded-full bg-surge-600/25 text-surge-400">
               <UiIcon name="upload" class="h-7 w-7" />
             </div>
             <div>
               <p class="font-display text-ink-50">{{ t('analyzer.dragHere') }}</p>
               <p class="mt-1 text-sm text-ink-400">{{ t('analyzer.orClick') }}</p>
             </div>
-            <p class="text-xs text-ink-500">{{ t('analyzer.formatHint') }}</p>
+            <p class="text-xs text-ink-400">{{ t('analyzer.formatHint') }}</p>
 
             <input
               ref="input"
@@ -711,7 +714,7 @@ function onImportInput(e: Event) {
           <div class="mt-3">
             <button
               type="button"
-              class="flex w-full items-center justify-center gap-2 rounded-lg border border-ink-800 bg-ink-900/40 px-4 py-2.5 text-sm text-ink-300 transition-colors hover:border-ink-600 hover:bg-ink-900/70 hover:text-ink-100 disabled:cursor-not-allowed disabled:opacity-60"
+              class="flex w-full items-center justify-center gap-2 rounded-lg border border-surge-500/20 bg-ink-800/70 px-4 py-2.5 text-sm text-ink-300 transition-colors hover:border-ink-600 hover:bg-ink-900/70 hover:text-ink-100 disabled:cursor-not-allowed disabled:opacity-60"
               :disabled="importing"
               @click="pickImport"
             >
@@ -722,7 +725,7 @@ function onImportInput(e: Event) {
               />
               {{ importing ? t('analyzer.importing') : t('analyzer.import') }}
             </button>
-            <p class="mt-1.5 text-center text-xs text-ink-500">{{ t('analyzer.importHint') }}</p>
+            <p class="mt-1.5 text-center text-xs text-ink-400">{{ t('analyzer.importHint') }}</p>
             <input
               ref="importInput"
               type="file"

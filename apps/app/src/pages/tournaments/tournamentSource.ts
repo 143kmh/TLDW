@@ -14,6 +14,9 @@ export function eventId(year: string | number, slug: string): string {
 async function fetchJson<T>(path: string): Promise<T> {
   // `no-cache` revalidates with the edge (cheap 304s) so a live event shows new
   // results without waiting for the browser's heuristic cache to expire.
+  if (!navigator.onLine || !location.pathname.startsWith('/tournaments')) {
+    throw new Error('Tournament catalog is offline')
+  }
   const res = await fetch(REPLAY_BASE + path, { cache: 'no-cache' })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   return (await res.json()) as T
