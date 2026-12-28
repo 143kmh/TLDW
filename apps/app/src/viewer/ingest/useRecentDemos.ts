@@ -1,3 +1,4 @@
+import { forgetTrack } from '../player/mp3Store'
 import { ref } from 'vue'
 import type { Replay, ReplayComment, VoiceData } from '@/viewer/domain/schema'
 import { exportArchive } from '@/viewer/ingest/demoArchive'
@@ -370,6 +371,7 @@ export function useRecentDemos() {
 
   /** Removes a demo from history (index + payload + comments). */
   function remove(id: string): void {
+    void forgetTrack(id).catch(console.warn)
     list.value = list.value.filter((d) => d.id !== id)
     writeIndex(list.value)
     void idbDelete(id)

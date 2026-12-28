@@ -20,8 +20,8 @@ console.log('icons',groups.map(g=>[g.id,g.lang]))
 const first=groups.find(g=>g.id===1)||groups[0]
 RE.Resource.IconGroupEntry.replaceIconsForResource(resources.entries,first.id,first.lang,icons)
 for(const v of RE.Resource.VersionInfo.fromEntries(resources.entries)){
-  v.setFileVersion(0,1,0,0,1033)
-  v.setProductVersion(0,1,0,0,1033)
+  v.setFileVersion(0,2,0,0,1033)
+  v.setProductVersion(0,2,0,0,1033)
   for(const lang of v.getAllLanguagesForStringValues()){
     v.setStringValues(lang,{ProductName:'TLDW',FileDescription:'TLDW — teamo loh demo viewer',CompanyName:'TLDW',InternalName:'TLDW',OriginalFilename:'TLDW.exe'})
   }

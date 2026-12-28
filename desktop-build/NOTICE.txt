@@ -1,4 +1,4 @@
-TLDW 0.1.0 — independent desktop adaptation of CS2d.app by Zeno Junior and contributors.
+TLDW 0.2.0 — independent desktop adaptation of CS2d.app by Zeno Junior and contributors.
 https://github.com/zenojunior/cs2d
 Base commit 6a5bd9697107898215de8184cc51e0e765574bfd
 This build does not grant redistribution rights to the underlying project.

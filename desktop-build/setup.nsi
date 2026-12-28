@@ -1,17 +1,16 @@
 Unicode True
 !include "MUI2.nsh"
 Name "TLDW"
-OutFile "TLDW-0.1.0-Setup-x64.exe"
+OutFile "TLDW-0.2.0-Setup-x64.exe"
 InstallDir "$LOCALAPPDATA\Programs\TLDW"
 RequestExecutionLevel user
-SetCompressor /SOLID lzma
-SetCompressorDictSize 32
+SetCompressor /SOLID zlib
 Icon "..\desktop\TLDW.ico"
 UninstallIcon "..\desktop\TLDW.ico"
-VIProductVersion "0.1.0.0"
+VIProductVersion "0.2.0.0"
 VIAddVersionKey "ProductName" "TLDW"
 VIAddVersionKey "FileDescription" "TLDW — teamo loh demo viewer"
-VIAddVersionKey "FileVersion" "0.1.0"
+VIAddVersionKey "FileVersion" "0.2.0"
 VIAddVersionKey "LegalCopyright" "TLDW / CS2d.app and contributors"
 !define MUI_ICON "..\desktop\TLDW.ico"
 !define MUI_UNICON "..\desktop\TLDW.ico"
@@ -32,7 +31,7 @@ Section
   CreateShortcut "$SMPROGRAMS\TLDW.lnk" "$INSTDIR\TLDW.exe"
   CreateShortcut "$DESKTOP\TLDW.lnk" "$INSTDIR\TLDW.exe"
   WriteRegStr HKCU "${REGKEY}" "DisplayName" "TLDW"
-  WriteRegStr HKCU "${REGKEY}" "DisplayVersion" "0.1.0"
+  WriteRegStr HKCU "${REGKEY}" "DisplayVersion" "0.2.0"
   WriteRegStr HKCU "${REGKEY}" "DisplayIcon" "$INSTDIR\TLDW.exe"
   WriteRegStr HKCU "${REGKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd

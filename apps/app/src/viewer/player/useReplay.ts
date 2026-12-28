@@ -288,6 +288,20 @@ export function useReplay() {
     frameIndex.value = liveFrame(replay.value.rounds[idx])
   }
 
+  // Deterministic sub-frame time for GIF export and precise scrubbing.
+  function seekTime(t: number) {
+    const frames = round.value?.frames
+    if (!frames?.length) return
+    let lo=0, hi=frames.length
+    while(lo+1<hi) {
+      const mid=(lo+hi)>>1
+      if(frames[mid].t<=t) lo=mid
+      else hi=mid
+    }
+    frameIndex.value=lo
+    frac.value=lo+1<frames.length?Math.max(0,Math.min(1,(t-frames[lo].t)/(frames[lo+1].t-frames[lo].t||1))):0
+  }
+
   function seek(i: number) {
     frameIndex.value = Math.max(0, Math.min(i, frameCount.value - 1))
     frac.value = 0
@@ -430,6 +444,7 @@ export function useReplay() {
     setReplay,
     selectRound,
     seek,
+    seekTime,
     seekBySeconds,
     setClip,
     play,

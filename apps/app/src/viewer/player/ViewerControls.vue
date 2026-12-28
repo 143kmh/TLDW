@@ -13,6 +13,7 @@ import { useI18n } from '@/app/i18n'
 const { t } = useI18n()
 
 const props = defineProps<{
+  clipRange?: number[]
   rounds: Round[]
   roundLabels: string[]
   roundIndex: number
@@ -402,7 +403,7 @@ onMounted(() => centerCurrent('auto'))
         {{ timeLabel }}
       </button>
 
-      <ViewerTimeline
+      <ViewerTimeline :clip-range="clipRange"
         :current-t="currentT"
         :duration="totalT"
         :markers="markers"

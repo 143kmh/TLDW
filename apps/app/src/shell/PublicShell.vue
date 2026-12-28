@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ReleaseMenu from './ReleaseMenu.vue'
 import { computed, provide, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useFullscreen, useMediaQuery } from '@vueuse/core'
@@ -109,7 +110,7 @@ provide(appFullscreenKey, { isFullscreen, toggle })
         <!-- End: extension dialog + GitHub link + language menu -->
         <div class="order-3 ml-auto flex items-center gap-2 sm:order-none">
           <ExtensionDialog v-if="showExtension" />
-          <span class="text-xs font-mono text-surge-300" v-if="!inDemo">TLDW 0.1.0</span>
+          <ReleaseMenu v-show="!inDemo" />
           <LocaleMenu />
         </div>
 

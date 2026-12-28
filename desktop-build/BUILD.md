@@ -1,4 +1,4 @@
-# Сборка TLDW 0.1.0
+# Сборка TLDW 0.2.0
 
 Команды рассчитаны на Linux x64 с Node.js 24+, npm, unzip, zip, NSIS 3.11 и GNU tar. Выполняйте их из корня репозитория. npm устанавливает утилиты упаковщика отдельно от монорепозитория pnpm.
 
@@ -24,7 +24,7 @@ node desktop-build/package.mjs ../win-base
 makensis desktop-build/setup.nsi
 mkdir -p ../portable
 cp -r desktop-build/win-x64 ../portable/TLDW
-(cd ../portable && zip -r TLDW-0.1.0-Windows-x64.zip TLDW)
+(cd ../portable && zip -r TLDW-0.2.0-Windows-x64.zip TLDW)
 bash desktop-build/linux.sh ../linux-base ../release
 ```
 

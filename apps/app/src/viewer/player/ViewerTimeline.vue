@@ -4,6 +4,7 @@ import type { TimelineMarker } from '@/viewer/player/timelineMarkers'
 import { SIDE_COLOR } from '@/viewer/domain/colors'
 
 const props = defineProps<{
+  clipRange?: number[]
   currentT: number
   duration: number
   markers: TimelineMarker[]
@@ -115,6 +116,7 @@ function leave() {
     @pointercancel="up"
     @pointerleave="leave"
   >
+    <div v-if="clipRange" class="absolute inset-y-0 z-10 pointer-events-none border-x-2 border-violet-300 bg-violet-400/20" :style="{left:frac(clipRange[0])*100+'%',width:(frac(clipRange[1])-frac(clipRange[0]))*100+'%'}"></div>
     <!-- Freeze (buy) and post-round bands: dim the non-live phases so the live
          round stands out. The freeze band carries the freeze-time tooltip. -->
     <div

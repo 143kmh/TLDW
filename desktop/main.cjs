@@ -40,7 +40,8 @@ function launch() {
   })
   win = new BrowserWindow({title, width:1440,height:960,minWidth:960,minHeight:650,
     backgroundColor:'#07080c', show:false, icon:path.join(__dirname,'icon.png'),
-    webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}})
+    webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false}})
+  require('./updates.cjs').install(win)
   win.on('page-title-updated',e=>e.preventDefault())
   win.once('ready-to-show',()=>win.show())
   win.webContents.setWindowOpenHandler(({url})=>{

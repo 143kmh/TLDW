@@ -20,6 +20,7 @@
     "@vueuse/core": "^14.3.0",
     "clsx": "^2.1.1",
     "fflate": "^0.8.3",
+    "gifenc": "1.0.3",
     "reka-ui": "^2.9.10",
     "seek-bzip": "2.0.0",
     "tailwind-merge": "^3.6.0",

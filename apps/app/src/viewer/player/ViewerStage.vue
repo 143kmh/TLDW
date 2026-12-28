@@ -3,6 +3,7 @@ import { computed, defineAsyncComponent, inject, ref, watch } from 'vue'
 import { useLocalStorage } from '@vueuse/core'
 import { appFullscreenKey } from '@/shell/appFullscreen'
 import type { Replay, VoiceData } from '@/viewer/domain/schema'
+import MediaTools from './MediaTools.vue'
 import ViewerMap from '@/viewer/player/ViewerMap.vue'
 import { webglSupported } from '@/viewer/player/webgl'
 // three.js is only fetched when the 3D view is first turned on.
@@ -73,6 +74,10 @@ const props = defineProps<{
 }>()
 
 const r = useReplay()
+const mediaBusy=ref(false)
+const clipRange=ref<number[]>()
+const radar=ref<InstanceType<typeof ViewerMap>>()
+function sourceCanvas(){return radar.value?.canvas??null}
 // Apply the per-view skip-freeze override before the replay loads, so the first
 // round opens past the freeze. Declared first so its immediate run precedes
 // setReplay's.
@@ -353,7 +358,7 @@ const clockAlert = computed(
 // Keyboard shortcuts (space/arrows/undo-redo/Tab scoreboard/Esc). Owns the
 // held-Tab scoreboard state; play/seek and board undo/redo are wired in.
 const { scoreboardOpen } = useViewerShortcuts({
-  active: () => props.active,
+  active: () => mediaBusy.value?false:props.active,
   coachMode,
   followSteamId,
   toggle: () => r.toggle(),
@@ -392,7 +397,7 @@ defineExpose({ pause: r.pause, jumpToThrow, roundIndex: r.roundIndex })
           @unsupported="webglOk = false"
         />
         <ViewerMap
-          v-else
+          v-else ref="radar"
       :players="r.players.value"
       :current-t="r.currentT.value"
       :round="r.round.value"
@@ -448,6 +453,7 @@ defineExpose({ pause: r.pause, jumpToThrow, roundIndex: r.roundIndex })
       </div>
     </Transition>
 
+    <MediaTools :key="id" :id="id" :voice="voice" :r="r" :active="active" :hidden="hudHidden" :three="view3d" :canvas="sourceCanvas" @range="clipRange=$event" @busy="mediaBusy=$event"/>
     <!-- Top: score and current round -->
     <div
       class="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-ink-950/90 to-transparent p-4"
@@ -731,7 +737,7 @@ defineExpose({ pause: r.pause, jumpToThrow, roundIndex: r.roundIndex })
         v-else
         class="pointer-events-auto mx-auto max-w-3xl rounded-lg border border-ink-700 bg-ink-900/80 p-3 backdrop-blur"
       >
-        <ViewerControls
+        <ViewerControls :clip-range="clipRange"
           :rounds="r.replay.value.rounds"
           :round-labels="r.roundLabels.value"
           :round-index="r.roundIndex.value"
